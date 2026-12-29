@@ -86,7 +86,7 @@ theorem contDiff_elapsed {g : Param → ℝ} (hg : ContDiff ℝ 1 g) :
   rw [he]
   exact contDiff_snd.smul hi
 
-/-- Restrict the physical time integral to departures. Compactness and
+/-- Restrict the integral giving Reeb time to departures. Compactness and
 positive speed give bijectivity, and the fundamental theorem of calculus
 identifies the vertical derivative. -/
 def ofSpeed [CompactSpace X] (f : X → ℝ) (hf : Continuous f) (hp : ∀ y, 0 < f y)

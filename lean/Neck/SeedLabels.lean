@@ -200,8 +200,9 @@ theorem convex_wedge (r : ℝ) : Convex ℝ (wedge r) := by
 
 variable {r ε : ℝ} {F : ℝ × ℝ × ℝ → Phase}
 
-/-- The hyperbolic product has no nonnegative maximum off the central
-orbit, even when the two dividing spheres differ. -/
+/-- On each compact divider the product is negative wherever the coordinate
+pair is nonzero. The wedge has a nonzero pair with nonnegative product,
+so the respective wedge images avoid the two dividers. -/
 theorem WedgeChart.cut (h : d.WedgeChart P m r F)
     (hA : IsCompact (P.divider (d.param m))) (hB : IsCompact (P.divider (mirror (d.param m)))) :
     ∀ z ∈ wedge r, ¬ (-F z ∈ P.divider (d.param m) ∨

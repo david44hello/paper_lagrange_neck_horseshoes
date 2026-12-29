@@ -491,7 +491,8 @@ open Real
 variable {X : Type*} [MetricSpace X]
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A cylinder from the central orbit to a local sheet circle. -/
+/-- A cylinder joining two prescribed ambient curves. In ReebModel the two
+cylinders share an inner curve and end at the departure and arrival circles. -/
 structure OrientedCylinder (α : E → E →L[ℝ] ℝ) (orbit circle : ℝ → E) where
   chart : Param → E
   inner : (fun θ => chart (θ, 0)) = orbit
@@ -1049,11 +1050,11 @@ def SymmetricSunExamples (m : ℝ) (D : Set SunSeed) : Prop :=
   (∀ δ > 0, ∃ d ∈ D, d.energy ∈ Ioo (lowerLevel (1-m)) (lowerLevel (1-m) + δ)) ∧
     ∀ d ∈ D, d.Source m
 
-/-- The hyperbolic coordinates on a regular energy level. Their product
-is conserved. Where it is nonnegative their differential on level
-tangents is onto. If the coordinates are not both zero, a level tangent
-splits into a sphere tangent and a multiple of the velocity. The model
-has both coordinates zero on the equator. -/
+/-- At each point of D the field derivative has components (a u, -a v)
+for the coordinate pair (u, v), so the product has zero field derivative there.
+Where the product is nonnegative on D, the coordinate differential maps
+energy-level tangents onto the coordinate plane. Where the pair is nonzero
+on D, each level tangent splits into a curve tangent in D and a flow component. -/
 structure SaddleSurface (m : ℝ) (D : Set Phase) (q : Phase → Param) : Prop where
   normal : ∀ z ∈ D, DifferentiableAt ℝ q z ∧
     ∃ a : ℝ, fderiv ℝ q z (field m z) = (a * (q z).1, -a * (q z).2)
@@ -1076,10 +1077,10 @@ the wedge between them, omitting the periodic orbit. -/
 def wedge (r : ℝ) : Set (ℝ × ℝ × ℝ) :=
   univ ×ˢ ((Ico 0 r ×ˢ Ico 0 r) ∩ {z : ℝ × ℝ | 0 < z.1 + z.2})
 
-/-- Only the restriction of the reversing symmetry to the outgoing
-axis and a fixed diagonal point is used. In the common saddle
-coordinates both dividing spheres are transverse to the flow wherever
-at least one hyperbolic coordinate is nonzero. -/
+/-- Reversal maps the outgoing axis to the incoming axis for 0 < u < r. Each divider has
+its own SaddleSurface witness. On the wedge, the turned map at -F z and
+the direct map at F z each recover the amplitude pair z.2. The fixed
+diagonal point is a further hypothesis in ExitFrame. -/
 structure WedgeChart (d : SunSeed) (P : Problem) (m r : ℝ)
     (F : ℝ × ℝ × ℝ → Phase) : Prop where
   cont : ContinuousOn F (wedge r)

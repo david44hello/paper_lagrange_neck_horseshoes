@@ -10,7 +10,7 @@ namespace Neck
 namespace SaddleSurface
 variable {m : ℝ} {D : Set Phase} {q : Phase → Param}
 
-/-- At a noncentral point of nonnegative product, the level tangent
+/-- At a point of D with nonzero coordinate pair and nonnegative product, the level tangent
 with projected components (v,u) increases the product strictly. The
 flow component contributes zero to the derivative. -/
 theorem not_maximum (h : SaddleSurface m D q) {z : Phase}
@@ -35,7 +35,7 @@ theorem not_maximum (h : SaddleSurface m D q) {z : Phase}
   exact hq (Prod.ext (sq_add_sq_eq_zero.mp sq).1 (sq_add_sq_eq_zero.mp sq).2)
 
 /-- Compactness first excludes positive values anywhere on the sphere.
-A zero away from the central orbit would now be a maximum as well. -/
+A zero product at a nonzero coordinate pair would also be a maximum. -/
 theorem negative (h : SaddleSurface m D q) (hc : IsCompact D)
     {z : Phase} (hz : z ∈ D) (hq : q z ≠ 0) : (q z).1 * (q z).2 < 0 := by
   let I := fun y => (q y).1 * (q y).2
