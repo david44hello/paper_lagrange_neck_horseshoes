@@ -1,0 +1,293 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Collision-Free Chaos Around Both Primaries for Almost Every Mass-Energy Pair Just Above L1 in the Planar Circular Restricted Three-Body Problem},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\cu}{C^u}
+\newcommand{\cs}{C^s}
+
+\title[Collision-free chaos just above L1]{Collision-Free Chaos Around Both Primaries for Almost Every Mass--Energy Pair Just Above L1 in the Planar Circular Restricted Three-Body Problem}
+\author{Dave Goel}
+\subjclass[2020]{Primary 70F07; Secondary 37J46, 37C29, 37B40}
+\keywords{restricted three-body problem, Lyapunov orbit, transverse homoclinic orbit, horseshoe, topological entropy, collision}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25741558}{December 29, 2026, 06:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QFZSD.FFNHV}{mathpreprints.org/QFZSD.FFNHV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Two massive bodies, the primaries, move on circles, and a third body of negligible mass moves in their plane. When its energy passes the first critical value, that of the Lagrange point L1 between them, the regions around the two primaries join through a narrow neck, and an unstable periodic orbit, the Lyapunov orbit, sits in this neck. For every mass ratio and energies just above the critical value, Liu and Salom\~ao proved that each side of the neck contains infinitely many collision-free transverse homoclinic orbits, and with them a horseshoe, provided that the stable and unstable branches of the Lyapunov orbit on that side do not coincide. We show that this condition holds on both sides for almost every pair of mass ratio and energy in an open band that adjoins the whole critical curve. Outside a proper, relatively closed, real-analytic subset of the band, each side contains infinitely many collision-free transverse homoclinic orbits and a compact collision-free invariant set of positive topological entropy. Except at a locally finite set of mass ratios, the possible exceptional energies are discrete inside the band. The proof recognizes coincidence of the two branches by a local analytic test on a compact family of finite trajectory segments, although the branches themselves may make arbitrarily long returns.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QFZSD.FFNHV}{mathpreprints.org/QFZSD.FFNHV} and \href{https://github.com/david44hello/paper_lagrange_neck_horseshoes/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 06:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25741558}{doi:10.5281/zenodo.25741558} (latest \href{https://doi.org/10.5281/zenodo.25741557}{25741557}) \textperiodcentered{} \href{https://github.com/david44hello/paper_lagrange_neck_horseshoes/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_lagrange_neck_horseshoes/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+\subsection{The problem}
+Two bodies, the primaries, move on circles about their common center of mass. A third body moves in the same plane, and it is so light that it does not disturb them. This is the planar circular restricted three-body problem. We take units in which the total mass, the angular speed and the distance of the primaries are one, and we use the frame that rotates with them. Write $q=(q_1,q_2)$ for the position and $p=(p_1,p_2)$ for the momentum of the third body, and $e=(1,0)$. The Hamiltonian is
+\begin{equation}\label{eq:H}
+ H_\mu(p,q)=\tfrac12|p|^2+q_2p_1-q_1p_2
+ -\frac{1-\mu}{|q+\mu e|}-\frac{\mu}{|q-(1-\mu)e|},\qquad 0<\mu<1 .
+\end{equation}
+Primary $a$ has mass $1-\mu$ and rests at $-\mu e$. Primary $b$ has mass $\mu$ and rests at $(1-\mu)e$. These labels do not change when the masses pass through equality.
+
+The energy $E=H_\mu$ is conserved, and it limits the positions that the third body can reach. Let $E_1(\mu)$ be the energy of the Lagrange point $L_1$, the equilibrium on the segment between the primaries, and let $E_2(\mu)$ be the next higher critical energy. For $E<E_1$ there is a bounded region around each primary, and no trajectory passes from one to the other. For $E_1<E<E_2$ the two regions are joined by a neck, and we call their union the bounded Hill component. We write
+\[
+ s=E-E_1(\mu)
+\]
+for the energy excess. For small $s>0$ the neck contains a hyperbolic periodic orbit $P$ with positive multipliers, the \emph{Lyapunov orbit}. It is the equator of a sphere in the energy surface that divides the motion over the bounded Hill component into two \emph{chambers}, the $a$ chamber and the $b$ chamber. Here binary collisions with either primary are regularized, so that the flow is defined for all time. We use the dividing sphere and the chambers of Liu and Salom\~ao \cite{all} at each parameter.
+
+A \emph{homoclinic orbit} to $P$ is a trajectory other than $P$ that approaches $P$ in the distant past and in the distant future. It lies in both the unstable manifold and the stable manifold of $P$. It is \emph{transverse} if these two surfaces cross transversely along it inside the three-dimensional energy surface. Each chamber has an inward local branch of each manifold. If the two inward branches cross transversely, then nearby trajectories can make successive excursions in the order prescribed by any binary sequence, and the flow has a horseshoe. It could also happen that the two branches coincide as a whole. Then every trajectory on the common branch is homoclinic, and this source of chaotic motion is absent.
+
+\subsection{The result}
+We call an orbit or an invariant set \emph{collision-free} if it avoids both primaries for all time, so that it belongs to the original problem without regularization. Two orbits are \emph{geometrically distinct} if they are different curves in the energy surface. A \emph{real-analytic subset} of an open set is a relatively closed subset that is, near each point of the open set, the zero set of a real-analytic function.
+
+\begin{theorem}\label{thm:main}
+There is a connected open band $\U$ in the $(\mu,s)$ plane, whose section at each $\mu\in(0,1)$ is an interval that starts at $s=0$ and lies in $0<s<E_2(\mu)-E_1(\mu)$, and there is a proper real-analytic subset $Z$ of $\U$ with the following property. For every $(\mu,s)\in\U\setminus Z$, each of the two chambers contains infinitely many geometrically distinct collision-free transverse homoclinic orbits to $P$, and a compact collision-free invariant set of positive topological entropy for the flow in the original time, before regularization. This invariant set may contain $P$, which lies on the boundary of both chambers.
+
+The complement of $Z$ is open, dense and of full measure in $\U$. Outside a locally finite subset of $(0,1)$, the section of $Z$ at fixed $\mu$ is discrete, that is, it has no accumulation point inside the corresponding interval.
+\end{theorem}
+
+The width of the band may depend on $\mu$, and we give no lower bound for it. Exceptional energies may accumulate at the lower edge $s=0$. We do not know whether $Z$ contains any point at all, and we do not claim that the entropy vanishes on $Z$. The theorem concerns topological entropy, and it says nothing about positive volume or positive metric entropy.
+
+\subsection{What was known}
+Llibre, Mart\'inez and Sim\'o \cite{lms} proved in 1985 that transverse homoclinic orbits to the Lyapunov orbit exist for certain small masses and energies near the critical value. They write $L_2$ for the equilibrium between the primaries, which is $L_1$ here. Capi\'nski and Zgliczy\'nski \cite{cz} restate these theorems in the Hamiltonian convention. For small $\mu$ and the whole range $E_1<E<E_2$, Liu and Salom\~ao \cite{small} found infinitely many homoclinic orbits of the regularized flow in each chamber. If the two inward branches do not coincide, infinitely many can be chosen transverse, and there is a compact invariant set of positive topological entropy. For every mass ratio and energies slightly above $E_1$, the same authors \cite[Theorem~1.2 and Proposition~11.2]{all} obtained infinitely many collision-free homoclinic orbits in each chamber. Under the same condition on the branches infinitely many can be chosen transverse, and the chamber contains a collision-free horseshoe. Kandel \cite[Corollary~F]{kandel} also obtained infinitely many homoclinic orbits in each chamber for every mass ratio, and positive topological entropy under this condition.
+
+In all these results for general masses, the possible coincidence of the branches remains as an exception. Theorem~\ref{thm:main} removes it on both sides at once for almost every pair $(\mu,s)$ in the band.
+
+Chaotic motion is also known far from the neck. For every mass ratio, Guardia, Mart\'in and Seara \cite{gms} obtain oscillatory motions of the circular problem at sufficiently large Jacobi constant. In the planar elliptic problem, Hu and Wu \cite{huwu} construct collision-free horseshoes for every pair of masses and every eccentricity strictly between zero and one. These motions make long excursions far from the primaries, whereas the orbits of Theorem~\ref{thm:main} stay in the bounded region around one primary and the neck.
+
+\subsection{How the proof goes}
+A single transverse homoclinic orbit persists when $\mu$ and $s$ move a little. The harder question is what happens near a parameter at which there is none. By the results of Liu and Salom\~ao just quoted, the branches on that side then coincide.
+
+Suppose that they do. We cut off the beginning and the end of each homoclinic trajectory near $P$. What remains is a full circle of finite trajectory segments that leads from a small circle $\cu$ in the unstable manifold to a small circle $\cs$ in the stable manifold. This family is compact, even though the invariant manifolds themselves need not be properly embedded. It therefore continues to nearby parameters, where the image of $\cu$ may differ from $\cs$. The integral of the squared discrepancy is a real-analytic function $B(\mu,s)$.
+
+If $B=0$, the branches still coincide, and there is no transverse connection. The image of $\cu$ and the circle $\cs$ always enclose the same action. Hence, if $B>0$, the discrepancy changes sign, and an arc of the image lies on the side that returns to the chamber. The passage near $P$ winds this returning arc into a spiral on an outgoing section. Time reversal puts the original arc, before the passage, on the same section and into the stable manifold. The spiral crosses this reversed arc transversely infinitely often. The test fixes the side on which a connection leaves $P$ and the side on which it returns, and it leaves the middle of the connection unrestricted. So near such a parameter the absence of transverse connections is described exactly by the analytic equation $B=0$. It is thus a real-analytic condition on a connected domain of parameters. The classical small-mass example shows that it fails somewhere for the $a$ chamber, and the exchange of the primaries shows this for the $b$ chamber. This gives $Z$. At the end we apply \cite[Proposition~11.2]{all} once more, to obtain orbits that stay in one chamber and avoid collisions.
+
+The finite energy foliations, the alternative between coincident branches and transverse homoclinic orbits, and the exclusion of collisions are due to Liu and Salom\~ao \cite{fol,small,all}. The finite-flight step adapts their continuation of an arc between two different Lyapunov orbits \cite[proof of Proposition~6.6]{small} to the two branches of one orbit. For the spiral we follow \cite[Lemma~6.3]{small}, and the idea goes back to Conley \cite{conley} and to de Paulo and Salom\~ao \cite{dps}. New here are the passage from coincident branches to one compact family of finite flights, the local analytic test, and its use to carry the small-mass example to almost every pair $(\mu,s)$ in a band over all mass ratios.
+
+\section{Results that we use}
+
+We state precisely which parts of the existing results enter the proof. The papers \cite{fol,small,all} are recent preprints, and the proofs in \cite{all} are partly computer-assisted. We use their results as stated, and we have not repeated those computations.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=3pt]
+\item\label{in:all} Liu and Salom\~ao \cite[Theorem~1.2, Proposition~11.2]{all} give, for each $0<\mu_0<1$, a neighborhood of $(\mu_0,0)$ on the side $s>0$ with a $3$--$2$--$3$ foliation. In each chamber, if the inward stable and unstable branches of $P$ do not coincide, there are infinitely many transverse collision-free homoclinic orbits in that chamber. Their proof yields a horseshoe there. The exclusion of collisions uses the intrinsic topology on the invariant manifolds \cite[Lemma~11.1]{all}.
+\item\label{in:small} At small $\mu$ we also use the range $0<s<E_2-E_1$ of \cite[Theorem~1.2, Proposition~6.5]{small}, where the same dichotomy holds for regularized homoclinic orbits. Here
+\[
+ E_2-E_1=\tfrac23\mu+O(\mu^{4/3})
+\]
+by \cite[Eq.~(1.5)]{small}. The local Lyapunov orbit is the same in the overlap, by local uniqueness and continuation along the small hyperbolic family. We apply the same result near $\mu=1$ by exchanging the labels. On these additional ranges we need only the regularized dynamics.
+\item\label{in:coin} If the two inward branches in a chamber coincide, there are uncountably many regularized homoclinic orbits that stay in the chamber. Indeed, each trajectory on the common inward branch is homoclinic, and each trajectory meets a transverse interval in at most countably many points. See \cite[proof of Proposition~11.2]{all} and \cite[Lemma~6.4 and the equal-circle case in the proof of Proposition~6.5]{small}. In a chamber with one boundary orbit this orbit automatically has maximal action. We give a direct argument below to obtain the required finite transition from this uncountability.
+\end{enumerate}
+
+The papers \cite{fol,small} use the opposite sign of the Coriolis terms $q_2p_1-q_1p_2$ in \eqref{eq:H}, while \cite[\S3]{all} uses the sign that we use. The symplectic reflection $(q_1,q_2,p_1,p_2)\mapsto(q_1,-q_2,p_1,-p_2)$ exchanges the two conventions and leaves the masses, the energy and the labels of the primaries unchanged. It is not the time reversal used below.
+
+Take for $\U$ the union of the positive halves of open rectangles in \ref{in:all}, shrunk so that they stay below $E_2$ and in the local saddle-center regime. Choose this union invariant under $\mu\mapsto1-\mu$. Enlarge it temporarily to $\U^+$ by adding the small-mass set
+\[
+ \{0<\mu<\mu_*,\ 0<s<E_2(\mu)-E_1(\mu)\}
+\]
+of \ref{in:small}, where $\mu_*$ is the bound on the mass there, and its mirror image under $\mu\mapsto1-\mu$. All sections at fixed $\mu$ remain intervals with lower endpoint $0$. Both domains are connected, since near each mass they contain a rectangle that abuts $s=0$.
+
+\section{A local analytic test}
+
+We work in $\U^+$. Write $z=(\mu,s)$ and fix $i\in\{a,b\}$. A \emph{transverse connection of type $i$} is a regularized transverse homoclinic orbit whose initial unstable tail and final stable tail lie on side $i$, that is, it leaves $P$ along the unstable branch that enters chamber $i$ and returns to $P$ along the stable branch in chamber $i$. This definition puts no restriction on the middle segment. Existence of such a connection is an open condition on $z$, by the implicit function theorem at a transverse meeting of two finite transports of local invariant curves. Let $Z_i$ be the relatively closed set of parameters at which there is no transverse connection of type $i$.
+
+\subsection{Sections and forms}
+Use a small outgoing annulus $A^u$ on side $i$, and the time-reversed incoming annulus $A^s$. The reversal acts as
+\[
+ (q_1,q_2,p_1,p_2)\longmapsto(q_1,-q_2,-p_1,p_2).
+\]
+Denote by $\cu,\cs$ the intersections of these annuli with the \emph{local} unstable and stable sheets on that side. The sections can be taken at fixed small exit and entry values of the hyperbolic coordinates of the saddle-center normal form. Each asymptotic tail on the chosen side passes once through its designated local circle. Other visits to the annulus need not lie on that circle. The local block can be chosen disjoint from both collision circles.
+
+The regularized energy surface has a smooth contact form $\alpha$ whose Reeb flow parametrizes the oriented trajectories, as in \cite[Proposition~6.8]{fol}, \cite[\S11.1]{all} and \cite[Proposition~5.4]{small}. We use $\omega_A=d(\alpha|_A)$ on each section $A$. This is an exact area form, since the kernel of $d\alpha$ is the flow direction. A finite transition $G$ with Reeb flight time $\tau$ satisfies
+\begin{equation}\label{eq:flight}
+ G^*(\alpha|_{A^s})-\alpha|_{A^u}=d\tau
+\end{equation}
+by invariance of $\alpha$ under the Reeb flow and its value one on the Reeb field. Furthermore, with the circles oriented as copies of $P$,
+\begin{equation}\label{eq:actions}
+ \int_{\cu}\alpha=\int_{\cs}\alpha=\int_P\alpha>0.
+\end{equation}
+Indeed, each local cylinder between the orbit and its circle is tangent to the characteristic line, so $d\alpha$ vanishes there. Only smoothness of $\alpha$ at each individual parameter is needed. Analyticity of the transitions uses the regularized Hamiltonian vector field, not this choice of time.
+
+\subsection{Why a whole circle travels together}\label{sec:circle}
+Let $z_0$ be a parameter at which the two inward branches on side $i$ coincide. This is the case at every $z_0\in Z_i$, since there the noncoincidence alternative in \ref{in:all} or \ref{in:small} is impossible. The argument of this subsection uses only the coincidence. Each of the uncountably many homoclinic orbits in \ref{in:coin} gives a point of $\cu$ and a positive flight time from there to $\cs$, using the local circles at initial departure and final approach. These data are unique on each orbit. For example, after a point of $\cs$ the trajectory stays in the local stable manifold approaching $P$ and cannot hit that local circle again. The backward statement holds for $\cu$.
+
+Use regularized Hamiltonian time. Uncountably many such pairs belong to some compact cylinder $\cu\times[0,n]$. At an accumulation pair the flight ends in $\cs$ by continuity, at a positive time since the circles are disjoint. The limiting segment stays in the closed chamber, hence in its interior. Indeed, an interior contact with either open boundary hemisphere would be transverse and force a crossing, and the equatorial periodic orbit cannot be reached in finite time. By transversality to $A^s$, this particular hitting time continues analytically near the initial point on $\cu$. Membership of the terminal point in $\cs$ is one analytic scalar condition there. Accumulation of zeros proves the condition on an open arc.
+
+We extend this arc as in the connection argument of \cite[proof of Proposition~6.6, p.~36]{small}. On its maximal connected domain the terminal map is injective by uniqueness of the two tails. If the domain is a proper open arc $I$, both the starting and ending points traverse at most one turn on their respective circles. By integrating the flight-time identity \eqref{eq:flight} over subarcs, the total variation of the Reeb time on $I$ is bounded by
+\[
+ \int_{\cu}|\alpha|+\int_{\cs}|\alpha| ,
+\]
+where only the restrictions to the circles enter. Thus at both ends of $I$ the Reeb time has a finite limit. The positive smooth change of time on the compact regularized surface gives a finite limiting Hamiltonian time too, by integration along this finite Reeb segment. Again the limiting segment stays inside the chamber. Transversality of the section and the analytic identity theorem now extend the same contact past each endpoint. If the two endpoints agree on the source circle, uniqueness of the terminal hit on $\cs$ glues the extensions. This contradicts maximality.
+
+We obtain an analytic transition of the entire circle $\cu$ into $\cs$. Its restriction is an injective local diffeomorphism by transversality of the section, hence onto. Its degree is one by \eqref{eq:actions} and \eqref{eq:flight}. The compact family of finite segments lies in the interior of the chamber. This argument does not require either global invariant manifold to be properly embedded.
+
+In particular, such a map rules out \emph{any} transverse connection of type $i$. Every initial tail has been accounted for, and each of these trajectories agrees on a neighborhood in its unstable sheet with a piece of the stable sheet. The intrinsic stable tangent along a trajectory is unique, since one can compute it by transporting back from the final local stable manifold. An additional passage near a different sheet cannot give a second tangent at the same point.
+
+\subsection{The test}
+
+\begin{lemma}\label{lem:test}
+Near each $z_0\in Z_i$ there is a real-analytic function of $z$ whose zero set is $Z_i$ in that neighborhood.
+\end{lemma}
+
+\begin{proof}
+We continue the particular finite flight just obtained.
+
+\paragraph{Analytic dependence of the flow.} The regularized Hamiltonian problem is jointly real analytic locally in phase coordinates and $z$, also at collisions. For instance, \cite[Eqs.~(3.2)--(3.3)]{small} give the simultaneous regularization by the elliptic coordinate cover. Its local quotient at a collision is regular since the lifted momentum is nonzero there. Equivalently one can use local Levi--Civita charts near each collision and ordinary charts elsewhere, with one global time factor, the product $|q+\mu e|\,|q-(1-\mu)e|$ of the distances to the two primaries. The critical energy $E_1(\mu)$ is analytic by nondegeneracy.
+
+\paragraph{Analytic dependence of the local circles.} On a two-dimensional cross section the periodic point is a hyperbolic fixed point of an analytic family of return maps, so it continues analytically. For clarity, translate it to zero, choose analytic local eigenvectors, and write the map as
+\[
+ (x,y)\mapsto(\lambda x+f(x,y),\nu y+g(x,y)),\qquad
+ |\lambda|<1<|\nu|,\qquad (f,g)=O(|(x,y)|^2).
+\]
+Complexify on a small uniform neighborhood of the parameter. For prescribed small $x_0$, bounded forward orbits in a small ball satisfy
+\[
+ x_n=\lambda^n x_0+\sum_{k=0}^{n-1}\lambda^{n-1-k}f(x_k,y_k),\qquad
+ y_n=-\sum_{k=n}^\infty \nu^{n-1-k}g(x_k,y_k).
+\]
+The right side contracts on a small closed ball of bounded sequences, uniformly for small $x_0$, since the geometric sums are bounded and the derivatives of $f,g$ vanish at zero. Iteration from zero gives a holomorphic limit, hence an analytic stable graph on real arguments. Apply this also to the inverse and saturate by finite flow. Intersecting with the annuli gives analytic local circles. Here one can fix the annuli at $z_0$ in analytic coordinates on the family of energy levels, using transversality for nearby $z$. At a nearby parameter one may slide these sections along short flow boxes to the normal form sections when applying the local passage formula.
+
+\paragraph{Continuation of the flight.} The reference flight time is continuous on a compact circle. At each point the implicit function theorem continues the chosen terminal hit analytically on a neighborhood in the outgoing annulus and the parameters. These local choices glue after shrinking. In fact the graph of the reference times is compact and the terminal section is transverse, so the continued hit is unique within a uniform sufficiently small time tolerance about that graph. We do not take a first return among all possible visits to $A^s$. A finite cover gives an analytic transition $G_z$ on a collar of $\cu_z$ for $z$ near $z_0$. In this continuation we retain the two local tail labels. The middle of a connection of type $i$ may visit either chamber, so no choice of a varying dividing sphere or global foliation enters the analytic test.
+
+\paragraph{The discrepancy.} In analytic annulus coordinates with $\cs_z=\{v=0\}$, the image $G_z(\cu_z)$ is a graph
+\[
+ v=D(\theta,z),\qquad \theta\in\R/2\pi\mathbb Z.
+\]
+Indeed the angle projection at $z_0$ is a diffeomorphism, which remains so by compactness. Such coordinates can be obtained by using a fixed analytic collar of the reference circle and subtracting the graph of the continued local stable circle. The real-analytic function
+\begin{equation}\label{eq:B}
+ B(z)=\int_0^{2\pi}D(\theta,z)^2\,d\theta
+\end{equation}
+vanishes precisely when the finite flight maps the whole unstable circle to the local stable circle. Analyticity follows by local complexification uniformly over the compact circle. As observed at the end of Section~\ref{sec:circle}, $B(z)=0$ implies $z\in Z_i$.
+
+\paragraph{A nonzero discrepancy changes sign.} Conversely suppose $B(z)>0$. The two oriented curves in the incoming annulus have the same $\alpha$-integral by \eqref{eq:actions} and \eqref{eq:flight}. Their orientations agree in projection by continuation from $z_0$. If the graph lay weakly on one side, the integral of the area form between the curves would be strictly nonzero, contradicting Stokes' theorem. More explicitly, writing the form as $b(\theta,v)\,dv\wedge d\theta$ with $b$ nowhere zero, we have
+\[
+ \int_0^{2\pi}\int_0^{D(\theta,z)} b(\theta,v)\,dv\,d\theta=0 .
+\]
+Thus an open arc lies on the returning side and has an endpoint on the local stable circle.
+
+\paragraph{Transverse crossings.} The following argument is that of \cite[Lemma~6.3]{small}. The logarithmic twist in it goes back to Conley \cite{conley} and was developed by de Paulo and Salom\~ao \cite[\S\S5--6]{dps}. In compatible reversible normal form coordinates on the two sections, with $r>0$ the returning side, the local passage and the reversal are
+\[
+ (\theta,r)\mapsto(\theta+g_0(r)-h(r)\log r,r),\qquad
+ (\theta,r)\mapsto(-\theta,r),
+ \qquad h(0)>0,
+\]
+where $g_0,h$ are analytic at zero. These are the formulas of \cite[Eqs.~(6.1)--(6.3)]{small} at a fixed parameter, see also \cite[\S8]{fol}. The returning arc has finite contact order $k$ at its endpoint by analyticity. After shortening, write it as $\theta=f_0(r)$, where $f_0$ has a finite limit and $f_0'(r)=O(r^{1/k-1})$, by inverting a function with leading term $c t^k$, $c>0$. The local passage carries this arc to a spiral in the outgoing annulus, which lies on the unstable branch. The reversal carries the original arc, not the spiral, to an arc in the same annulus, which lies on the stable branch. The spiral meets the reversed arc at
+\[
+ 2f_0(r)+g_0(r)-h(r)\log r\in 2\pi\mathbb Z.
+\]
+The left side tends to $+\infty$ and has derivative $-h(0)/r+o(1/r)$, so the crossings near zero are transverse. These orbits use the specified compact flight, the local returning passage and the reversed flight, with the initial and final tails on side $i$. Hence $z\notin Z_i$. This proves the lemma.
+\end{proof}
+
+\section{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:test} shows that $Z_i$ is a real-analytic subset of $\U^+$ for $i=a,b$.
+
+\paragraph{The set $Z_a$ omits a point.} Llibre, Mart\'inez and Sim\'o \cite[Theorems A and B, pp.~106--108]{lms} use $L_2$ for the \emph{interior} equilibrium. Their bounded Hill region separates into the Sun and Jupiter regions there, as in their Fig.~1.2. Their Sun has mass $1-\mu$, at $x=\mu$ in their axes. A half-turn identifies these axes with ours. Their Jacobi deficit $C_2-C$ equals $2s$, since an additive constant in the Jacobi integral cancels. The symmetric transverse homoclinic orbits of Theorem B use the Sun branch on departure, and by reversal also on arrival. Thus their type is $a$ in our notation.
+
+Theorem A gives masses $\mu_k\to0$. At $\mu=\mu_k$, Theorem B gives transverse homoclinic orbits for energies arbitrarily close to the critical value from above. In the Hamiltonian convention this is stated explicitly in \cite[Theorem~4]{cz}, see also Theorem~3 and Remark~5 there. For large $k$ these parameters lie in $\U^+$, so $Z_a$ omits a point.
+
+There is a second way to see the overlap. In the scaled transverse range of \cite[\S4, Eqs.~(4.16)--(4.18), Fig.~4.8]{lms}, the mass displacement parameter is zero at $\mu=\mu_k$, and one can take $C_2-C=\beta\mu_k^{4/3}$ for a fixed sufficiently small $\beta>0$ away from the tangency curves. Then
+\[
+ 0<s=\tfrac12\beta\mu_k^{4/3}<E_2(\mu_k)-E_1(\mu_k)
+\]
+for all sufficiently large $k$. This is why we extended the analytic test to $\U^+$. We need no estimate that compares this scale with the unknown width of the band $\U$.
+
+\paragraph{The set $Z_b$ omits a point.} The half-turn of the rotating plane together with $\mu\mapsto1-\mu$ exchanges the labels $a$ and $b$ and preserves $\U^+$. So it gives a point outside $Z_b$ as well.
+
+\paragraph{The exceptional set.} A proper closed analytic subset of a connected real-analytic domain has empty interior by analytic continuation, and it has measure zero by the local zero-set theorem for nonzero real-analytic functions. Thus
+\[
+ Z=(Z_a\cup Z_b)\cap\U
+\]
+is a proper real-analytic subset of $\U$ of measure zero.
+
+\paragraph{Both chambers outside $Z$.} At every point of $\U\setminus Z$ the branches cannot coincide in either chamber, since by Section~\ref{sec:circle} coincidence would exclude transverse homoclinic orbits with those tails. Hence the noncoincidence conclusion of \cite[Proposition~11.2]{all} holds separately in each chamber. In particular the transverse homoclinic orbits can now be chosen inside the chamber and collision-free. The horseshoe construction there uses a compact collision-free tube around $P$ and a transverse homoclinic orbit, and the local passage on the returning side. On that tube physical and regularized time differ by a smooth positive factor bounded above and below. The suspension of the horseshoe has positive entropy also in physical time, since its return times remain bounded above.
+
+\paragraph{Fixed masses.} The intersection of $Z$ with the interval at a fixed $\mu$ is analytic in that interval, hence it is discrete or the entire interval. If distinct masses giving whole intervals accumulated at an interior mass, choose a small open rectangle in $\U$ over that mass with a single local defining function for $Z$. At every energy excess in the rectangle, this function would vanish on an accumulating sequence of masses, hence throughout that horizontal interval. This contradicts empty interior.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{cz}
+M.~J. Capi\'nski and P.~Zgliczy\'nski,
+\emph{Transition tori in the planar restricted elliptic three body problem},
+\href{https://arxiv.org/abs/0906.4896v2}{arXiv:0906.4896v2}.
+\bibitem{conley}
+C.~Conley,
+\emph{Twist mappings, linking, analyticity, and periodic solutions which pass close to an unstable periodic solution},
+in: Topological Dynamics, Benjamin, New York, 1968, 129--153.
+\bibitem{dps}
+N.~V. de Paulo and P.~A.~S. Salom\~ao,
+\emph{On the multiplicity of periodic orbits and homoclinics near critical energy levels of Hamiltonian systems in $\mathbb R^4$},
+Trans. Amer. Math. Soc. \textbf{372} (2019), no.~2, 859--887.
+\href{https://arxiv.org/abs/1712.04720}{arXiv:1712.04720}.
+\bibitem{gms}
+M.~Guardia, P.~Mart\'in and T.~M. Seara,
+\emph{Oscillatory motions for the restricted planar circular three body problem},
+Invent. Math. \textbf{203} (2016), 417--492.
+\href{https://doi.org/10.1007/s00222-015-0591-y}{doi:10.1007/s00222-015-0591-y}.
+\bibitem{huwu}
+X.~Hu and L.~Wu,
+\emph{Hyperbolic horseshoes in the planar elliptic restricted three-body problem for all positive primary masses and eccentricities $0<e<1$},
+preprint, 15 December 2026,
+\href{https://doi.org/10.5281/zenodo.25247789}{doi:10.5281/zenodo.25247789}.
+\bibitem{kandel}
+U.~Kandel,
+\emph{Birkhoff's retrograde orbit conjecture, stability and dynamical convexity in the planar restricted three-body problem},
+\href{https://arxiv.org/abs/2612.30195v1}{arXiv:2612.30195v1}.
+\bibitem{fol}
+L.~Liu and P.~A.~S. Salom\~ao,
+\emph{Finite energy foliations and global dynamics in the restricted three-body problem},
+\href{https://arxiv.org/abs/2506.17867v2}{arXiv:2506.17867v2}.
+\bibitem{small}
+L.~Liu and P.~A.~S. Salom\~ao,
+\emph{The dynamics through the first two Lagrange necks in the small-mass restricted three-body problem},
+\href{https://arxiv.org/abs/2611.09034v1}{arXiv:2611.09034v1}.
+\bibitem{all}
+L.~Liu and P.~A.~S. Salom\~ao,
+\emph{Birkhoff's retrograde orbit conjecture in the planar circular restricted three-body problem},
+\href{https://arxiv.org/abs/2612.32098v1}{arXiv:2612.32098v1}.
+\bibitem{lms}
+J.~Llibre, R.~Mart\'inez and C.~Sim\'o,
+\emph{Tranversality of the invariant manifolds associated to the Lyapunov family of periodic orbits near $L_2$ in the restricted three-body problem},
+J.~Differential Equations \textbf{58} (1985), no.~1, 104--156.
+\href{https://doi.org/10.1016/0022-0396(85)90024-5}{doi:10.1016/0022-0396(85)90024-5}.
+\end{thebibliography}
+
+\end{document}
