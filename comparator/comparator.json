@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Neck",
+  "definition_names": [],
+  "theorem_names": [
+    "Neck.theorem_1_1",
+    "Neck.lemma_3_1",
+    "Neck.whole_circle",
+    "Neck.stable_trace",
+    "Neck.unstable_graph",
+    "Neck.returning_arc",
+    "Neck.fixed_masses",
+    "Neck.physical_entropy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
