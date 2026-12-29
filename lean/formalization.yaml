@@ -1,0 +1,182 @@
+version: v0.4
+project:
+  name: >-
+    Collision-free homoclinics in both Lagrange chambers outside an analytic exceptional set, given dynamical and geometric inputs
+  description: >-
+    Theorem 1.1 for the planar circular restricted three-body Hamiltonian, given
+    the specified dynamical and geometric inputs. Lean derives the two critical
+    levels, constructs an open band, and shows that for each side the coincidence
+    set of the two supplied branch sets is locally analytic and proper.
+    Their union has
+    zero area, with discrete vertical sections except at a locally finite set
+    of masses. At each point of the band outside this union, each chamber contains infinitely many distinct
+    transverse collision-free homoclinic orbits. That chamber together with
+    the periodic orbit contains a compact collision-free invariant set of
+    positive topological entropy in physical time.
+    The two connected chambers are separated by an embedded sphere
+    with the periodic orbit as equator and labelled by the respective
+    primary in the closure of the projected positions. The inputs include
+    cited results and additional data realizing the charts,
+    transverse arcs, first returns, labelled chambers and branches on one
+    compact metric space. Branches are identified by approach and eventual
+    presence in the chamber. The
+    simultaneous construction of this geometry for the physical problem is
+    not formalized. The main theorem is compared. Seven supporting statements
+    including Lemma 3.1 are proved in the library and are not separately compared.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DS, math-ph]
+  msc2020: [70F07, 37J46, 37C29, 37B40]
+sources:
+- title: "Collision-Free Chaos Around Both Primaries for Almost Every Mass–Energy Pair Just Above L1 in the Planar Circular Restricted Three-Body Problem"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25741557"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25741557
+  relationship: formalizes
+  note: >-
+    Version 1 (10.5281/zenodo.25741558). The comparison is
+    Neck.theorem_1_1 with the stated geometric
+    and external hypotheses. See the reading guide for the variants of the proof.
+- title: "Birkhoff's retrograde orbit conjecture in the planar circular restricted three-body problem"
+  authors: [Lei Liu, Pedro A. S. Salomão]
+  id: "arXiv:2612.32098v1"
+  type: paper
+  location: https://arxiv.org/abs/2612.32098v1
+  relationship: other
+  note: >-
+    Preprint [9], 2026. Theorem 1.2 supplies the range for AboveNeck. Proposition
+    11.2 and its proof supply the noncoincident case in each chamber for
+    Neck.theorem_1_1. NoncoincidentDynamics also specifies the physical
+    chart, intrinsic arcs and symbolic return presentation. The
+    computer-assisted estimates in this paper have not been repeated here.
+- title: "Finite energy foliations and global dynamics in the restricted three-body problem"
+  authors: [Lei Liu, Pedro A. S. Salomão]
+  id: "arXiv:2506.17867v2"
+  type: paper
+  location: https://arxiv.org/abs/2506.17867v2
+  relationship: other
+  note: >-
+    Preprint [7], 2025, revised in 2026. Theorem 1.6, Proposition 6.8 and Section 8 give geometric
+    background for the contact, dividing sphere and section data in NeckData.
+    The particular ambient coordinates and compatibility hypotheses of
+    Neck.theorem_1_1 are additional inputs.
+- title: "The dynamics through the first two Lagrange necks in the small-mass restricted three-body problem"
+  authors: [Lei Liu, Pedro A. S. Salomão]
+  id: "arXiv:2611.09034v1"
+  type: paper
+  location: https://arxiv.org/abs/2611.09034v1
+  relationship: other
+  note: >-
+    Preprint [8], 2026. The elliptic regularization in Section 3 is used in the
+    finite segments of Neck.theorem_1_1. Theorem 1.2, Proposition 6.5 and
+    equations (6.1)–(6.3) concern the additional range and reversible
+    passages of the supporting local test. The main proof works in the
+    range of [9] alone.
+- title: "Transition tori in the planar restricted elliptic three body problem"
+  authors: [Maciej J. Capiński, Piotr Zgliczyński]
+  id: "arXiv:0906.4896v2"
+  type: paper
+  location: https://arxiv.org/abs/0906.4896v2
+  relationship: other
+  note: >-
+    Reference [1], 2009, revised in 2011. Theorems 3–4 and Remark 5 give the Hamiltonian
+    restatement behind SymmetricSunExamples in Neck.theorem_1_1. Only one
+    fixed mass below one half with arbitrarily small positive excess is used.
+- title: "Tranversality of the invariant manifolds associated to the Lyapunov family of periodic orbits near L2 in the restricted three-body problem"
+  authors: [Jaume Llibre, Regina Martínez, Carles Simó]
+  id: "10.1016/0022-0396(85)90024-5"
+  type: paper
+  location: https://doi.org/10.1016/0022-0396(85)90024-5
+  relationship: other
+  note: >-
+    Reference [10], 1985, Theorems A and B, as restated in [1]. The small-mass
+    examples in Neck.theorem_1_1 use the departing Sun branch. ExitFrame
+    gives the local coordinates and geometric data for identifying the two
+    labels in the physical problem.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    A local analytic test for simultaneous noncoincidence near the first Lagrange neck
+  abstract: >-
+    Given labelled chambers, saddle coordinates at the neck, regularized
+    sections, contact and return data, the noncoincidence alternative and
+    symmetric examples with exit geometry, a compact family of finite
+    flights yields a local analytic equation for coincidence. The two
+    proper coincidence sets leave an open dense subset of the band of
+    full measure. Each chamber then has transverse collision-free
+    homoclinics. Each chamber together with its boundary periodic orbit
+    contains an invariant set of positive physical-time entropy.
+status:
+  scope: >-
+    The comparison covers Theorem 1.1 in one conditional statement.
+    AboveNeck, NeckData, NoncoincidentDynamics and Examples supply the
+    outside results and geometric identifications. No custom axioms are
+    used. The neck is specified by a periodic orbit and its local
+    isolation. The comparison makes no separate assertion about the
+    signs of its multipliers. The remaining statements, including
+    Lemma 3.1, are supporting results in the library.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The formal implication assumes local realizations of the analytic
+    flow, hyperbolic charts, physical projections, the return-map
+    horseshoe and the exit geometry. At each fixed mass, the horizontal
+    positions on the dividing spheres approach that of the equilibrium
+    as the energy excess decreases. At each example parameter in the
+    range and at its mirror, each dividing sphere has its own coordinate
+    map. On that sphere the product has zero field derivative. At points
+    of the sphere with nonnegative product the differential maps level
+    tangents onto the coordinate plane. At points of the sphere with
+    nonzero coordinate pair every level tangent splits into a sphere
+    tangent and a flow component. The data include reversal on
+    the outgoing axis, a nonexpanding stable coordinate, local chart
+    coverage and a reversal-fixed point on the positive diagonal
+    at angle zero. Its horizontal position lies in [a,m), with a
+    fixed coordinate a strictly between the inner equilibrium and
+    the Sun at m in the source axes. It does not construct the
+    foliation or these data from the mass and Hamiltonian alone.
+    The comparison uses arbitrarily small positive excesses at one
+    fixed mass below one half, so it avoids the enlarged band. An equal-action
+    argument gives the local coincidence test. Lemma 3.1 separately
+    proves the test by the reversible passage formulas. A compact
+    suspension and its physical clock are constructed explicitly.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Neck
+  statements:
+  - source: "Theorem 1.1 of version 1, given the specified dynamical and geometric data"
+    lean: Neck.theorem_1_1
+    module: RegistryChallenge
+    status: proved
